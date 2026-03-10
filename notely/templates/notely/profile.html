@@ -24,7 +24,7 @@
         <p>Update your profile picture:</p>
         <div class="form-group file-upload-group">
             <label for="id_image" class="btn secondary-btn">Choose New Image</label>
-            <input type="file" name="image" accept="image/*" id="id_image" style="display: none;">
+            <input type="file" name="image" accept="image/*" id="id_image" class="hidden-file-input">
             <span id="file-chosen">No file chosen</span>
         </div>
         {% if form.image.errors %}
