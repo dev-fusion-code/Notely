@@ -1,0 +1,21 @@
+{% extends "notely/base.html" %}
+{% block title %}All Notes{% endblock %}
+
+{% block content %}
+<section class="notes-list">
+    {% if notes_by_date %}
+    {% for date, notes in notes_by_date.items %}
+    <div class="date-group">
+        <h2 class="date-header">{{ date|date:"F j, Y" }}</h2>
+        <div class="grid">
+            {% for note in notes %}
+            {% include "notely/partials/note_card.html" %}
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p class="empty-state">No notes yet. Click + to create one!</p>
+    {% endif %}
+</section>
+{% endblock %}

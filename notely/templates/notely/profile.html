@@ -1,0 +1,41 @@
+{% extends "notely/base.html" %}
+{% load static %}
+{% block title %}Your Profile{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-header">
+        {% if user.profile.image %}
+            <img src="{{ user.profile.image.url }}" class="profile-pic-large" alt="Profile picture">
+        {% else %}
+            <img src="{% static 'notely/images/default-avatar.png' %}" class="profile-pic-large" alt="Default profile picture">
+        {% endif %}
+        <h2>{{ user.username }}'s Profile</h2>
+    </div>
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    <form method="post" enctype="multipart/form-data" class="profile-form" id="profile-form">
+        {% csrf_token %}
+        <p>Update your profile picture:</p>
+        <div class="form-group file-upload-group">
+            <label for="id_image" class="btn secondary-btn">Choose New Image</label>
+            <input type="file" name="image" accept="image/*" id="id_image" style="display: none;">
+            <span id="file-chosen">No file chosen</span>
+        </div>
+        {% if form.image.errors %}
+        <div class="form-errors">
+            {% for error in form.image.errors %}
+                <div class="error-message">{{ error }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <button type="submit" class="btn primary-btn" id="save-btn">Save Changes</button>
+    </form>
+</div>
+<script src="{% static 'notely/js/profile.js' %}"></script>
+{% endblock %}

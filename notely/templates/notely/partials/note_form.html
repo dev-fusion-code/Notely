@@ -1,0 +1,27 @@
+{% extends "notely/base.html" %}
+{% load static %}
+
+{% block title %}Create Note{% endblock %}
+
+{% block content %}
+<div class="note-editor modern-editor">
+    <form method="post" action="{% url 'notely:create_note' %}">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Title..." class="note-title modern-input">
+        <div class="editor-toolbar">
+            <button type="button" data-cmd="bold" title="Bold"><b>B</b></button>
+            <button type="button" data-cmd="italic" title="Italic"><i>I</i></button>
+            <button type="button" data-cmd="underline" title="Underline"><u>U</u></button>
+            <button type="button" data-cmd="insertUnorderedList" title="Bullet List">• List</button>
+            <button type="button" data-cmd="insertOrderedList" title="Numbered List">1. List</button>
+        </div>
+        <div id="rich-editor" class="rich-editor" contenteditable="true" aria-label="Note content"></div>
+        <textarea id="note-content" name="content" class="note-content" style="display:none;"></textarea>
+        <div class="editor-actions">
+            <button type="submit" class="btn primary-btn">Save</button>
+            <a href="{% url 'notely:index' %}" class="btn secondary-btn">Cancel</a>
+        </div>
+    </form>
+</div>
+<script src="{% static 'notely/js/editor.js' %}"></script>
+{% endblock %}

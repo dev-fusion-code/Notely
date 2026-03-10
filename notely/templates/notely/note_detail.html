@@ -1,0 +1,17 @@
+{% extends "notely/base.html" %}
+{% block title %}{{ note.title|default:"Untitled Note" }}{% endblock %}
+
+{% block content %}
+<div class="note-editor modern-editor">
+    <h2 style="margin-bottom:1.2rem;">{{ note.title }}</h2>
+    <div class="note-content modern-input" style="min-height:120px; margin-bottom:1.5rem;">{{ note.content|safe }}</div>
+    <div class="editor-actions">
+        <form method="post" action="{% url 'notely:delete_note' note.id %}" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn danger"
+                onclick="return confirm('Are you sure you want to permanently delete this note?');">🗑️ Delete</button>
+        </form>
+        <a href="{% url 'notely:index' %}" class="btn secondary-btn">⬅ Back</a>
+    </div>
+</div>
+{% endblock %}

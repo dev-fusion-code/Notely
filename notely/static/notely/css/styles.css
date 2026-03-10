@@ -1,0 +1,479 @@
+:root {
+    --bg-light: #f5f7fa;
+    --bg-dark: #1e1e2e;
+    --text-light: #2e3440;
+    --text-dark: #eceff4;
+    --primary: linear-gradient(135deg, #6b8cff, #a56bff);
+    --danger: #e63946;
+    --card-light: #ffffff;
+    --card-dark: #2a2a3c;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    --radius: 16px;
+    --transition: 0.3s ease;
+}
+
+html[data-theme="light"] {
+    --bg: var(--bg-light);
+    --text: var(--text-light);
+    --card: var(--card-light);
+}
+
+html[data-theme="dark"] {
+    --bg: var(--bg-dark);
+    --text: var(--text-dark);
+    --card: var(--card-dark);
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background var(--transition), color var(--transition);
+}
+
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: var(--primary);
+    color: white;
+    box-shadow: var(--shadow);
+    border-bottom-left-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
+}
+
+.logo {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+
+.navbar-profile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.navbar-profile-pic,
+.profile-pic-large {
+    display: block;
+    border-radius: 50%;
+    max-width: 100%;
+    height: auto;
+}
+
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: var(--radius);
+    padding: 0.3rem 0.6rem;
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    padding: 0.3rem 0.6rem;
+    font-size: 1rem;
+    width: 200px;
+}
+
+.search-bar button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+
+.icon-btn,
+.floating-btn {
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn:hover,
+.floating-btn:hover {
+    transform: scale(1.2);
+}
+
+.app-main {
+    padding: 2rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.2rem;
+}
+
+.note-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 1rem;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow);
+    transition: transform var(--transition), background var(--transition);
+}
+
+.note-card:hover {
+    transform: translateY(-5px);
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.note-card.pinned {
+    border: 2px solid #ffcc00;
+}
+
+.empty-state {
+    text-align: center;
+    font-style: italic;
+    margin-top: 3rem;
+}
+
+
+.note-editor {
+    background: var(--card);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-width: 800px;
+    margin: auto;
+}
+
+.note-title {
+    width: 100%;
+    font-size: 1.5rem;
+    border: none;
+    outline: none;
+    margin-bottom: 1rem;
+    background: transparent;
+    color: var(--text);
+}
+
+.note-content {
+    width: 100%;
+    min-height: 300px;
+    border: none;
+    outline: none;
+    resize: vertical;
+    font-size: 1rem;
+    line-height: 1.6;
+    background: transparent;
+    color: var(--text);
+}
+
+.editor-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.btn {
+    padding: 0.5rem 1.2rem;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    color: white;
+    background: var(--primary);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity var(--transition), background var(--transition);
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn.danger {
+    background: var(--danger);
+}
+
+.btn.secondary {
+    background: #ccc;
+    color: #333;
+}
+
+.btn.secondary:hover {
+    background: #bbb;
+}
+
+.floating-btn {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary);
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 0.8rem 1.5rem;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    transition: transform var(--transition), background var(--transition);
+}
+
+.floating-btn:hover {
+    transform: translateX(-50%) scale(1.05);
+    opacity: 0.9;
+}
+
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+
+.content-wrapper {
+    width: calc(100% - 48px);
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 2.2rem;
+}
+
+
+.main-navbar {
+    padding: 0.7rem clamp(0.6rem, 3.5vw, 2.2rem);
+}
+
+.navbar-search-input {
+    min-width: 120px;
+    max-width: 40vw;
+}
+
+.main-fab {
+    bottom: clamp(1.5rem, 5vh, 3rem);
+    left: 50%;
+    margin-left: -28px;
+    transform: none !important;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.9rem;
+}
+
+.main-fab:hover {
+    transform: scale(1.05) !important;
+}
+
+.auth-container {
+    width: calc(100% - 32px);
+    max-width: 420px;
+    margin: 28px auto;
+    padding: 1.6rem;
+}
+
+img,
+.navbar-profile-pic,
+.profile-pic-large {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+@media (max-width: 420px) {
+    .content-wrapper {
+        padding: 1.2rem;
+        width: calc(100% - 24px);
+        border-radius: 12px;
+    }
+
+    .main-navbar {
+        gap: 0.6rem;
+    }
+
+    .navbar-search {
+        display: none;
+    }
+
+    .navbar-left,
+    .navbar-right {
+        gap: 0.6rem;
+    }
+
+    .auth-container {
+        padding: 1rem;
+    }
+
+    .main-fab {
+        bottom: 1.5rem;
+        width: 52px;
+        height: 52px;
+        margin-left: -26px;
+        font-size: 1.6rem;
+    }
+}
+
+:root>* {
+    max-width: 100vw;
+}
+
+
+.note-card h2,
+.note-card .note-title {
+    color: var(--text);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.note-card .note-preview {
+    font-size: 1rem;
+    color: var(--text);
+    opacity: 1;
+    font-weight: 400;
+    line-height: 1.55;
+    margin-bottom: 0.6rem;
+    display: block;
+}
+
+.note-card small,
+.note-card .note-meta,
+.note-card .note-timestamp {
+    font-size: 0.88rem;
+    color: var(--text);
+    opacity: 0.6;
+}
+
+
+
+
+.app-main.profile-page {
+    display: flex;
+    justify-content: center;
+    
+    align-items: center;
+    
+    min-height: calc(100vh - 4rem);
+    
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+
+.profile-container {
+    width: 100%;
+    max-width: 450px;
+    
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 2rem 2rem 3rem 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    justify-content: flex-start;
+}
+
+
+.profile-pic-large {
+    width: 120px;
+    
+    height: 120px;
+    
+    border-radius: 50%;
+    
+    object-fit: cover;
+    
+    border: 4px solid var(--primary);
+    margin-bottom: 1.2rem;
+
+    display: block;
+    
+    margin-left: auto;
+    
+    margin-right: auto;
+    
+}
+
+
+.profile-container h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.profile-container p {
+    font-size: 1rem;
+    color: var(--text);
+    opacity: 0.8;
+    margin-bottom: 1rem;
+}
+
+
+.file-upload-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.file-upload-group input[type="file"] {
+    display: none;
+}
+
+.file-upload-group label {
+    cursor: pointer;
+    background: var(--primary);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.file-upload-group label:hover {
+    background: #5a75ff;
+}
+
+html[data-theme="light"] .note-card .note-preview * {
+    color: #1a1a1a !important;
+    opacity: 0.9;
+}
+
+html[data-theme="light"] .note-content * {
+    color: #1a1a1a !important;
+    opacity: 0.9;
+}

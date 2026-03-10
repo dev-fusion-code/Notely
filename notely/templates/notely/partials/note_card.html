@@ -1,0 +1,5 @@
+<a href="{% url 'notely:note_detail' note.id %}" class="modern-card note-card">
+    <h2>{{ note.title|default:"Untitled" }}</h2>
+    <div class="note-preview">{{ note.content|truncatewords_html:30|safe }}</div>
+    <small class="note-date">{{ note.updated_at|date:"M d, Y H:i" }}</small>
+</a>
